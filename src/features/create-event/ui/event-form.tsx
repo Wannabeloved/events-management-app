@@ -3,12 +3,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CreateEventSchema } from "@/shared/api";
 import { Button } from "@/shared/ui/button";
 
-type CreateEventFormProps = {
+type EventFormProps = {
   onSubmit: (data: CreateEventSchema) => void;
   onCancel?: () => void;
+  defaultValues?: Partial<CreateEventSchema>;
+  submitText?: string;
 };
 
-export const CreateEventForm = ({ onSubmit, onCancel }: CreateEventFormProps) => {
+export const EventForm = ({ onSubmit, onCancel, defaultValues, submitText = "Создать" }: EventFormProps) => {
   const {
     register,
     handleSubmit,
@@ -16,6 +18,9 @@ export const CreateEventForm = ({ onSubmit, onCancel }: CreateEventFormProps) =>
   } = useForm<CreateEventSchema>({
     resolver: zodResolver(CreateEventSchema),
     mode: "onChange",
+    defaultValues: defaultValues ? {
+      ...defaultValues,
+    } : undefined
   });
 
   return (
@@ -88,7 +93,7 @@ export const CreateEventForm = ({ onSubmit, onCancel }: CreateEventFormProps) =>
                   id="date"
                   type="date"
                   className="block rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                  {...register("date")}
+                  {...register("date", { valueAsDate: true })}
                 />
               </div>
               {errors.date && (
@@ -113,7 +118,7 @@ export const CreateEventForm = ({ onSubmit, onCancel }: CreateEventFormProps) =>
           variant="purple"
           type="submit"
         >
-          Создать
+          {submitText}
         </Button>
       </div>
     </form>

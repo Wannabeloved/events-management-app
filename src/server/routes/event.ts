@@ -1,4 +1,4 @@
-import { CreateEventSchema, JoinEventSchema } from "@/shared/api";
+import { CreateEventSchema, JoinEventSchema, UpdateEventSchema } from "@/shared/api";
 import { prisma } from "../db";
 import { isAuth, procedure, router } from "../trpc";
 import { z } from "zod";
@@ -53,6 +53,25 @@ export const eventRouter = router({
           authorId: user.id,
           ...input,
         },
+      });
+    }),
+  update: procedure
+    .input(UpdateEventSchema)
+    .use(isAuth)
+    .mutation(async ({ input, ctx: { user } }) => {
+      const { id, ...data } = input;
+      const event = await prisma.event.findUnique({
+        where: { id },
+        select: { authorId: true },
+      });
+
+      if (event?.authorId !== user.id) {
+        throw new Error("Forbidden");
+      }
+
+      return prisma.event.update({
+        where: { id },
+        data,
       });
     }),
   join: procedure

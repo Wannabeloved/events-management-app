@@ -1,1 +1,1 @@
-export * from "./ui/form";
+export { EventForm as CreateEventForm } from "./ui/event-form";
