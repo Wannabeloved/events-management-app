@@ -1,4 +1,5 @@
 import { trpc } from "@/shared/api";
+import { Button } from "@/shared/ui/button";
 
 type JoinEventButtonProps = {
   eventId: number;
@@ -16,11 +17,9 @@ export const JoinEventButton = ({
   };
 
   return (
-    <button
-      className="h-10 px-6 font-semibold rounded-md bg-black text-white"
-      onClick={handleClick}
-    >
+    <Button variant="black" onClick={handleClick}>
       Присоединиться
-    </button>
+    </Button>
   );
 };
+

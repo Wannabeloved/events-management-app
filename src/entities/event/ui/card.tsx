@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ReactNode } from "react";
+import { Button } from "@/shared/ui/button";
+
 
 type EventCardProps = {
   id: number;
   title: string;
   description: string | null;
-  date: Date;
+  date: Date | string;
   action: ReactNode;
 };
 
@@ -18,37 +20,30 @@ export const EventCard = ({
   action,
 }: EventCardProps) => {
   return (
-    <div className="flex font-sans rounded-lg shadow-xl overflow-hidden">
-      <div className="flex-none w-48 relative">
+    <div className="flex bg-white rounded-lg shadow-md overflow-hidden min-h-[160px]">
+      <div className="flex-none w-[200px] relative">
         <Image
           src="/poster.png"
-          alt=""
+          alt={title}
           className="absolute inset-0 w-full h-full object-cover"
           fill
         />
       </div>
-      <div className="flex-auto p-6">
-        <div className="flex flex-wrap -mt-6 pt-6 pb-6">
-          <h1 className="flex-auto text-lg font-semibold text-slate-900">
-            {title}
-          </h1>
-          <div className="text-lg font-semibold text-slate-500">
-            {date.toDateString()}
-          </div>
-          <div className="w-full flex-none text-sm font-medium text-slate-700 mt-2">
-            {description}
+      <div className="flex-auto p-6 flex flex-col">
+        <div className="flex justify-between items-start mb-2">
+          <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+          <div className="text-sm font-medium text-slate-500">
+            {new Date(date).toDateString()}
           </div>
         </div>
-        <div className="flex space-x-4 text-sm font-medium">
-          <div className="flex-auto flex space-x-4">
-            {action}
-            <Link
-              href={`/events/${id}`}
-              className="h-10 px-6 font-semibold rounded-md border border-slate-200 text-slate-900 align-middle leading-10"
-            >
-              Подробнее
-            </Link>
-          </div>
+        <div className="text-sm text-slate-600 mb-6">
+          {description}
+        </div>
+        <div className="mt-auto flex items-center gap-4">
+          {action}
+          <Link href={`/events/${id}`}>
+            <Button variant="outline">Подробнее</Button>
+          </Link>
         </div>
       </div>
     </div>

@@ -64,4 +64,17 @@ export const eventRouter = router({
         },
       });
     }),
+  leave: procedure
+    .input(JoinEventSchema)
+    .use(isAuth)
+    .mutation(({ input, ctx: { user } }) => {
+      return prisma.participation.delete({
+        where: {
+          userId_eventId: {
+            eventId: input.id,
+            userId: user.id,
+          },
+        },
+      });
+    }),
 });

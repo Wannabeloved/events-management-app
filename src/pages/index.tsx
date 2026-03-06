@@ -1,5 +1,6 @@
 import { EventCard } from "@/entities/event";
 import { JoinEventButton } from "@/features/join-event";
+import { LeaveEventButton } from "@/features/leave-event";
 import { trpc } from "@/shared/api";
 
 export default function Home() {
@@ -7,18 +8,25 @@ export default function Home() {
 
   return (
     <ul>
-      {data?.map((event) => (
-        <li key={event.id} className="mb-6">
-          <EventCard
-            {...event}
-            action={
-              !event.isJoined && (
-                <JoinEventButton eventId={event.id} onSuccess={refetch} />
-              )
-            }
-          />
-        </li>
-      ))}
+      {data?.map((event) => {
+        const isPast = new Date(event.date) < new Date();
+        return (
+          <li key={event.id} className="mb-6">
+            <EventCard
+              {...event}
+              action={
+                !isPast && (
+                  event.isJoined ? (
+                    <LeaveEventButton eventId={event.id} onSuccess={refetch} />
+                  ) : (
+                    <JoinEventButton eventId={event.id} onSuccess={refetch} />
+                  )
+                )
+              }
+            />
+          </li>
+        );
+      })}
     </ul>
   );
 }
