@@ -3,12 +3,16 @@ import { trpc } from "@/shared/api";
 import { SessionProvider, getSession } from "next-auth/react";
 
 import "@/app/global.css";
+import { Header } from "@/widgets/header";
 
 function App({ Component, pageProps }: AppProps) {
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-4xl px-4 md:px-0">
       <SessionProvider session={pageProps.session}>
-        <Component {...pageProps} />
+        <Header />
+        <main>
+          <Component {...pageProps} />
+        </main>
       </SessionProvider>
     </div>
   );
