@@ -1,12 +1,14 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CreateEventSchema } from "@/shared/api";
+import { Button } from "@/shared/ui/button";
 
 type CreateEventFormProps = {
   onSubmit: (data: CreateEventSchema) => void;
+  onCancel?: () => void;
 };
 
-export const CreateEventForm = ({ onSubmit }: CreateEventFormProps) => {
+export const CreateEventForm = ({ onSubmit, onCancel }: CreateEventFormProps) => {
   const {
     register,
     handleSubmit,
@@ -20,14 +22,11 @@ export const CreateEventForm = ({ onSubmit }: CreateEventFormProps) => {
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="space-y-12">
         <div>
-          <h2 className="text-base font-semibold leading-7 text-gray-900">
+          <h2 className="text-xl font-semibold leading-7 text-gray-900 mb-8">
             Событие
           </h2>
-          <p className="mt-1 text-sm leading-6 text-gray-600">
-            Заполните форму для создания события
-          </p>
 
-          <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
             <div className="sm:col-span-4">
               <label
                 htmlFor="title"
@@ -102,19 +101,20 @@ export const CreateEventForm = ({ onSubmit }: CreateEventFormProps) => {
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-end gap-x-6">
-        <button
+      <div className="mt-10 flex items-center justify-end gap-x-4">
+        <Button
+          variant="ghost"
           type="button"
-          className="text-sm font-semibold leading-6 text-gray-900"
+          onClick={onCancel}
         >
           Отмена
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="purple"
           type="submit"
-          className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
         >
           Создать
-        </button>
+        </Button>
       </div>
     </form>
   );

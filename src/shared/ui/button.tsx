@@ -2,7 +2,7 @@ import React, { ButtonHTMLAttributes } from 'react';
 import clsx from 'clsx';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'outline' | 'black' | 'danger';
+  variant?: 'primary' | 'outline' | 'black' | 'danger' | 'purple' | 'ghost';
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -18,6 +18,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             'border border-gray-300 bg-transparent hover:bg-gray-100 text-gray-700': variant === 'outline',
             'bg-black text-white hover:bg-gray-800': variant === 'black',
             'bg-red-500 text-white hover:bg-red-600': variant === 'danger',
+            'bg-[#5b32f5] text-white hover:bg-[#4f2ada]': variant === 'purple', // Purple from "Создать" button
+            'bg-transparent text-gray-600 hover:text-black hover:bg-gray-100': variant === 'ghost',
           },
           className
         )}
